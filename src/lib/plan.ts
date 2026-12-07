@@ -23,5 +23,5 @@ export function buildPlan(s: StudioState): Plan {
       : o.claude === 2
         ? "Tu utilises Claude Code : choisis ce mode dans Ta DA pour récupérer ton CLAUDE.md et ton skill."
         : null;
-  return { goal: GOAL_LINE[o.goal ?? 4], rhythm, step: next, tip: LEVEL_TIP[o.level ?? 0], claudeTip };
+  return { goal: GOAL_LINE[o.goal ?? 0] ?? GOAL_LINE[0], rhythm, step: next, tip: LEVEL_TIP[o.level ?? 0], claudeTip };
 }

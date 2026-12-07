@@ -34,7 +34,7 @@ Studio web qui guide une créatrice de contenu non technique (branding, DA, effe
 
 ## Décisions
 
-- 2026-12-07 : onboarding guidé ajouté (demande de Zak) : prénom + 5 questions posées par la mascotte (objectif, plateformes, niveau en montage, usage de Claude, temps par semaine), écran « Je prépare ton studio sur mesure… », carte « Ton plan sur mesure » sur l'Accueil (règles simples dans `src/mock/onboarding.ts` et `src/lib/plan.ts`), bouton « Refaire l'onboarding ». Les options exactes du message de Zak n'étaient pas dans le brief reçu : options proposées par Claude, à ajuster.
+- 2026-12-07 : onboarding guidé ajouté (demande de Zak) : prénom + 5 questions posées par la mascotte (objectif, plateformes, niveau en montage, usage de Claude, temps par semaine), écran « Je prépare ton studio sur mesure… », carte « Ton plan sur mesure » sur l'Accueil (règles simples dans `src/mock/onboarding.ts` et `src/lib/plan.ts`), bouton « Refaire l'onboarding ». Options reprises du message de Zak (objectif, plateformes, niveau, usage de Claude) ; durées par semaine proposées par Claude.
 - 2026-12-07 : un onglet = une route (et non une page unique comme l'original), pour un code découpé proprement.
 - 2026-12-07 : style de la maquette v2 validée (Inter, fond #F4F3F1, halo pastel, boutons noirs, cartes 28 px) avec la cerise #6B0B0C en accent, à la place de la police Onest du PRD.
 - 2026-12-07 : pas de base de données ni de clé : tout en mock + localStorage, à la demande de Zak.
@@ -48,5 +48,5 @@ Studio web qui guide une créatrice de contenu non technique (branding, DA, effe
 ## Prochaines étapes
 
 1. Zak (et Carla) testent le parcours sur https://growcontent.zakbventures.com et listent les retours.
-2. Reprendre les vrais textes de l'original (descriptions d'effets, lexique) et les options exactes de l'onboarding.
+2. Reprendre les vrais textes de l'original (descriptions d'effets, lexique).
 3. Brancher Supabase (schéma `growcontent`) à la place du localStorage et des mocks quand le parcours est validé.
