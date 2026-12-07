@@ -1,0 +1,18 @@
+# growcontent derrière la page de connexion tinyauth du labo (maquette privée).
+# Copié dans le proxy Coolify : /traefik/dynamic/growcontent.yaml. Middleware tinyauth-labo défini dans supabase-studio.yaml (repo labo).
+# Priorité haute : passe avant la route créée par Coolify (sans tinyauth).
+http:
+  routers:
+    growcontent-tinyauth:
+      rule: "Host(`growcontent.zakbventures.com`)"
+      entryPoints: [https]
+      priority: 10000
+      tls:
+        certResolver: letsencrypt
+      middlewares: [tinyauth-labo]
+      service: growcontent-direct
+  services:
+    growcontent-direct:
+      loadBalancer:
+        servers:
+          - url: "http://growcontent-18xlg04ry0oijluhclmmxooe:3000"

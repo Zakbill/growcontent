@@ -1,0 +1,11 @@
+# Service Coolify « growcontent » (projet Coolify growcontent / production), domaine https://growcontent.zakbventures.com
+# Image construite sur le VPS (docker build -t growcontent:latest .), jamais tirée d'un registre.
+# Aucune clé pour l'instant : le studio tourne entièrement dans le navigateur (données fictives + localStorage).
+services:
+  growcontent:
+    image: growcontent:latest
+    pull_policy: never
+    restart: unless-stopped
+    environment:
+      - SERVICE_URL_GROWCONTENT_3000
+    mem_limit: 256m
