@@ -76,7 +76,7 @@ export function PhonePreview({ s, width = 260 }: { s: StudioState; width?: numbe
   const filter = [fx.has("gold") ? "sepia(.25) saturate(1.2)" : "", fx.has("bw") ? "" : ""].join(" ").trim() || undefined;
 
   return (
-    <div className="flex flex-col items-center gap-4">
+    <div className="flex w-full min-w-0 flex-col items-center gap-4">
       <div className="inline-flex rounded-full bg-[#F1F0EE] p-1 text-[13px] font-medium">
         {(
           [
@@ -85,14 +85,14 @@ export function PhonePreview({ s, width = 260 }: { s: StudioState; width?: numbe
             ["carousel", "Carrousel"],
           ] as const
         ).map(([k, l]) => (
-          <button key={k} onClick={() => setView(k)} className={cn("rounded-full px-3.5 py-1.5 transition", view === k ? "bg-white shadow-sm" : "text-muted-foreground")}>
+          <button key={k} onClick={() => setView(k)} className={cn("rounded-full px-3 py-1.5 transition", view === k ? "bg-white shadow-sm" : "text-muted-foreground")}>
             {l}
           </button>
         ))}
       </div>
 
       {/* Téléphone */}
-      <div className="relative rounded-[46px] bg-[#0d0d0d] p-[10px] shadow-[0_30px_80px_-25px_rgba(0,0,0,.55)] ring-1 ring-black/40" style={{ width }}>
+      <div className="relative rounded-[46px] bg-[#0d0d0d] p-[10px] shadow-[0_30px_80px_-25px_rgba(0,0,0,.55)] ring-1 ring-black/40" style={{ width, maxWidth: "100%" }}>
         <div className="relative overflow-hidden rounded-[38px]" style={{ aspectRatio: "9 / 19.5" }}>
           {view === "reel" && (
             <div className={cn("absolute inset-0", fx.has("bw") && "pp-bw")} style={{ filter }}>

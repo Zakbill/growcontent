@@ -103,7 +103,7 @@ export default function DA() {
         </div>
       </Card>
 
-      <div className="grid gap-6 xl:grid-cols-[1fr_300px]">
+      <div className="grid gap-6 xl:grid-cols-[minmax(0,1fr)_340px]">
         <div className="space-y-6">
           <Card title="Ton type de vidéo" help="Ce que tu filmes le plus souvent.">
             <Chips options={TYPES} value={s.type} onChange={(i) => set({ type: i })} />
@@ -280,7 +280,7 @@ export default function DA() {
         </div>
 
         <div className="xl:sticky xl:top-6 xl:self-start">
-          <Card className="flex flex-col items-center">
+          <Card className="flex flex-col items-center !p-5">
             <PhonePreview s={s} />
             <Button asChild variant="outline" className="mt-5 w-full">
               <Link href="/charte">Voir ma charte graphique</Link>
