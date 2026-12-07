@@ -34,6 +34,7 @@ Studio web qui guide une créatrice de contenu non technique (branding, DA, effe
 
 ## Décisions
 
+- 2026-12-07 : site ouvert au public, sans la connexion tinyauth du labo (accord écrit de Zak), pour que Carla puisse tester. Aucune donnée ni clé côté serveur ; noindex gardé.
 - 2026-12-07 : onboarding guidé ajouté (demande de Zak) : prénom + 5 questions posées par la mascotte (objectif, plateformes, niveau en montage, usage de Claude, temps par semaine), écran « Je prépare ton studio sur mesure… », carte « Ton plan sur mesure » sur l'Accueil (règles simples dans `src/mock/onboarding.ts` et `src/lib/plan.ts`), bouton « Refaire l'onboarding ». Options reprises du message de Zak (objectif, plateformes, niveau, usage de Claude) ; durées par semaine proposées par Claude.
 - 2026-12-07 : un onglet = une route (et non une page unique comme l'original), pour un code découpé proprement.
 - 2026-12-07 : style de la maquette v2 validée (Inter, fond #F4F3F1, halo pastel, boutons noirs, cartes 28 px) avec la cerise #6B0B0C en accent, à la place de la police Onest du PRD.
