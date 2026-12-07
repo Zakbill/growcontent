@@ -34,6 +34,7 @@ Studio web qui guide une créatrice de contenu non technique (branding, DA, effe
 
 ## Décisions
 
+- 2026-12-07 : refonte de Ta DA (demande de Zak : « vrai espace de création artistique ») : 12 palettes en grands blocs (6 du PRD + 6 tendance 2026), 8 polices Google tendance 2026 auto-hébergées via @fontsource (Instrument Serif, Anton, Space Grotesk, Caveat, Fraunces, Unbounded, Syne, Bricolage Grotesque) avec police de titre + police de texte (`font2`) et 6 duos, aperçu téléphone réaliste (Reel / couverture / carrousel, animé selon palette, polices, sous-titres, rythme et effets), page `/charte` « Ma charte graphique » imprimable en PDF, démos d'effets sur fond « vidéo » animé. Écart assumé avec le PRD : les polices système de l'original sont remplacées.
 - 2026-12-07 : site ouvert au public, sans la connexion tinyauth du labo (accord écrit de Zak), pour que Carla puisse tester. Aucune donnée ni clé côté serveur ; noindex gardé.
 - 2026-12-07 : onboarding guidé ajouté (demande de Zak) : prénom + 5 questions posées par la mascotte (objectif, plateformes, niveau en montage, usage de Claude, temps par semaine), écran « Je prépare ton studio sur mesure… », carte « Ton plan sur mesure » sur l'Accueil (règles simples dans `src/mock/onboarding.ts` et `src/lib/plan.ts`), bouton « Refaire l'onboarding ». Options reprises du message de Zak (objectif, plateformes, niveau, usage de Claude) ; durées par semaine proposées par Claude.
 - 2026-12-07 : un onglet = une route (et non une page unique comme l'original), pour un code découpé proprement.
@@ -44,7 +45,7 @@ Studio web qui guide une créatrice de contenu non technique (branding, DA, effe
 
 - Les 8 onglets fonctionnent avec la logique du PRD : quiz et scoring, carte résultat, charte 7 pages (aperçu + téléchargement), base, styles enregistrés, palettes + couleurs perso + générateur, police importée ou Google, aperçu en direct, modes Claude / Claude Code (CLAUDE.md + SKILL.md), effets (démos animées, filtres, emoji, trouvailles), message de montage vidéo / carrousel, accroches, correction, ajustements, checklist, couverture PNG, légende, déclinaisons, idées, script, guide.
 - Écarts connus avec le PRD : le tableau des effets du PRD en liste 51 (et non 52) ; les descriptions courtes des effets et les définitions du lexique ont été réécrites (les textes d'origine n'étaient pas dans le PRD) ; certaines démos d'effets sont génériques.
-- Pas de vérification visuelle faite (aucun outil de capture installé sur le labo).
+- Pas de vérification visuelle faite (aucun outil de capture installé sur le labo). Tests en navigateur simulé (jsdom, React en mode production) : `.e2e/` (non versionné), toutes les pages s'affichent sans erreur.
 
 ## Prochaines étapes
 

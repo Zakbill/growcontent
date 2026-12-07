@@ -12,12 +12,12 @@ function Shot({ children, style }: { children?: ReactNode; style?: CSSProperties
   );
 }
 
-export function EffectDemo({ id, color = "#FF5DA2", emoji = "🍒", cat }: { id: string; color?: string; emoji?: string; cat: string }) {
-  const c1 = { "--c1": color } as CSSProperties;
+export function EffectDemo({ id, color = "#FF5DA2", emoji = "🍒", cat, font }: { id: string; color?: string; emoji?: string; cat: string; font?: string }) {
+  const c1 = { "--c1": color, fontFamily: font } as CSSProperties;
   let inner: ReactNode;
   switch (id) {
     case "zoom":
-      inner = <span>le mot <span className="w" style={loop("d-zoom")}>clé</span></span>;
+      inner = <span className="text-[18px]">le mot <span className="w ml-1" style={loop("d-zoom")}>clé</span></span>;
       break;
     case "type":
     case "sclav":

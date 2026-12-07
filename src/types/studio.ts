@@ -22,7 +22,7 @@ export interface Base {
 }
 
 /** Clés copiées dans un « style enregistré ». */
-export const STYLE_KEYS = ["type", "pal", "font", "sub", "rythme", "jamais", "c1", "c2", "c3", "fx", "opt", "mots"] as const;
+export const STYLE_KEYS = ["type", "pal", "font", "font2", "sub", "rythme", "jamais", "c1", "c2", "c3", "fx", "opt", "mots"] as const;
 export type StyleKey = (typeof STYLE_KEYS)[number];
 export interface SavedStyle {
   name: string;
@@ -57,6 +57,7 @@ export interface StudioState {
   c2: string;
   c3: string;
   font: number;
+  font2: number; // police de texte (-1 = Inter)
   sub: number;
   rythme: number;
   jamais: string;

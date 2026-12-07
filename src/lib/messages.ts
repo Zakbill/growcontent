@@ -1,7 +1,7 @@
 // Tous les messages générés pour Claude / Claude Code (PRD §4 à §10).
 // Fonctions pures : elles prennent l'état et renvoient du texte. Faciles à tester.
 import type { StudioState, SavedStyle } from "@/types/studio";
-import { PAL, FONTS, SUBS, RYTHMES, TYPES, RYTHME_SKILL, DEFAULT_COLORS } from "@/mock/da";
+import { PAL, FONTS, FONT_CHOICES, SUBS, RYTHMES, TYPES, RYTHME_SKILL, DEFAULT_COLORS } from "@/mock/da";
 import { EFFECTS, type Effect } from "@/mock/effects";
 import { NAMES, BK } from "@/mock/branding";
 import {
@@ -9,7 +9,7 @@ import {
   CTA_T, DEC, ANGLES, SCRIPT_DUREES,
 } from "@/mock/video";
 
-type DaLike = Pick<StudioState, "type" | "pal" | "font" | "sub" | "rythme" | "jamais" | "c1" | "c2" | "c3" | "fx" | "opt" | "mots"> & {
+type DaLike = Pick<StudioState, "type" | "pal" | "font" | "font2" | "sub" | "rythme" | "jamais" | "c1" | "c2" | "c3" | "fx" | "opt" | "mots"> & {
   mfName?: string;
   custom?: StudioState["custom"];
 };
@@ -22,6 +22,10 @@ export function colorsOf(s: Pick<StudioState, "pal" | "c1" | "c2" | "c3">): [str
 
 export function fontName(font: number, mfName?: string): string {
   return font === 8 ? `Ma police : ${mfName || "ma police"}` : FONTS[font];
+}
+
+export function textFontName(i: number): string {
+  return i < 0 ? "Inter (simple et lisible)" : FONT_CHOICES[i].family;
 }
 
 export function allEffects(custom: StudioState["custom"] = []): Effect[] {
@@ -44,7 +48,7 @@ export function rules(s: DaLike): string {
   const lines = [
     `Type de vidéo le plus fréquent : ${TYPES[s.type]}`,
     `Couleurs (${palName}) : ${c1}, ${c2}, ${c3}. Texte principal en ${c2}, mot-clé en ${c1}.`,
-    `Polices : ${fontName(s.font, s.mfName)}`,
+    `Polices : titre en ${fontName(s.font, s.mfName)}, texte en ${textFontName(s.font2 ?? -1)}`,
     `Sous-titres : ${SUBS[s.sub]}`,
     `Rythme : ${RYTHMES[s.rythme]}`,
   ];

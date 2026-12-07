@@ -13,12 +13,12 @@ const t = (name: string, cond: boolean, info?: unknown) => { cond ? ok++ : ko++;
 
 const r1 = scoreQuiz([[0, 1, 2], [4], [1], [0], [0]], "");
 t("Quiz 1 → Élégante & chaleureuse", NAMES[r1.p] === "Élégante & chaleureuse", r1);
-t("Quiz 1 → police Gras + italique élégant", FONTS[r1.f] === "Gras + italique élégant");
+t("Quiz 1 → police éditoriale élégante (Instrument Serif)", FONTS[r1.f].startsWith("Instrument Serif"));
 t("Quiz 1 → rythme équilibré", r1.r === 1);
 t("Quiz 1 → effets zoom + whoosh", FXP[r1.p].join() === "zoom,whoosh");
 const r2 = scoreQuiz([[3, 11, 7], [6], [2], [3], [3]], "");
 t("Quiz 2 → Pop & pétillante", NAMES[r2.p] === "Pop & pétillante", r2);
-t("Quiz 2 → Tout en gras moderne", FONTS[r2.f] === "Tout en gras moderne");
+t("Quiz 2 → gras condensé (Anton)", FONTS[r2.f].startsWith("Anton"));
 t("Quiz 2 → rythme rapide", r2.r === 0);
 
 t("Hex 6b0b0c → #6B0B0C", normHex("6b0b0c") === "#6B0B0C");

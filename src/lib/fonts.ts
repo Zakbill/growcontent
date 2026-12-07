@@ -1,6 +1,6 @@
 // Polices de la DA : famille CSS active (dont la police importée) et chargement de la police perso.
 import type { StudioState } from "@/types/studio";
-import { FFAM } from "@/mock/da";
+import { FFAM, FONT_CHOICES, INTER } from "@/mock/da";
 
 export function famOf(font: number, s: Pick<StudioState, "mfGoogle" | "mfData">): string {
   if (font === 8 && s.mfGoogle && !s.mfData) return `'${s.mfGoogle}', system-ui, sans-serif`;
@@ -31,4 +31,8 @@ export async function ensureCustomFont(s: Pick<StudioState, "mfGoogle" | "mfData
     document.head.appendChild(l);
     loadedGoogle = s.mfGoogle;
   }
+}
+
+export function textFam(i: number): string {
+  return i < 0 ? INTER : FONT_CHOICES[i].css;
 }

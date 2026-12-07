@@ -11,6 +11,7 @@ export const DEFAULTS: StudioState = {
   c2: "",
   c3: "",
   font: 0,
+  font2: -1,
   sub: 0,
   rythme: 1,
   jamais: "",

@@ -85,10 +85,10 @@ export function StudioShell({ children }: { children: ReactNode }) {
 
   return (
     <div className="relative min-h-dvh">
-      <div className="halo pointer-events-none fixed inset-x-0 top-0 h-[520px]" aria-hidden />
+      <div className="halo pointer-events-none print:hidden fixed inset-x-0 top-0 h-[520px]" aria-hidden />
       <div className="relative mx-auto flex max-w-[1400px] flex-col gap-6 px-4 py-4 lg:flex-row lg:gap-8 lg:px-6 lg:py-6">
         {/* Barre latérale */}
-        <aside className="lg:sticky lg:top-6 lg:h-[calc(100dvh-48px)] lg:w-[260px] lg:shrink-0">
+        <aside className="print:hidden lg:sticky lg:top-6 lg:h-[calc(100dvh-48px)] lg:w-[260px] lg:shrink-0">
           <div className="glass flex h-full flex-col gap-5 rounded-[28px] p-4 lg:p-5">
             <Link href="/" className="flex items-center gap-3">
               <Mascot size={44} still />
@@ -143,7 +143,7 @@ export function StudioShell({ children }: { children: ReactNode }) {
 
         <main key={path} className="enter min-w-0 flex-1 pb-16 lg:pt-6">
           {children}
-          <div className="mt-12 flex flex-wrap gap-4 text-[13px] text-muted-foreground lg:hidden">
+          <div className="mt-12 flex flex-wrap gap-4 text-[13px] text-muted-foreground lg:hidden print:hidden">
             <span>
               Progression : {progress} étape{progress > 1 ? "s" : ""} sur 4
             </span>

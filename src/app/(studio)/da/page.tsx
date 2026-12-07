@@ -5,12 +5,12 @@ import Link from "next/link";
 import { ArrowRight, X } from "lucide-react";
 import { useStudio } from "@/lib/store";
 import { STYLE_KEYS, type StudioState } from "@/types/studio";
-import { FONTS, FSTYLE, FW, PAL, RYTHMES, SUBS, TYPES } from "@/mock/da";
+import { DUOS, FONT_CHOICES, FSTYLE, FW, PAL, RYTHMES, SUBS, TEXT_FONTS, TYPES } from "@/mock/da";
 import { activeEffects, claudeMd, colorsOf, daForClaude, daUpdateClaude, daUpdateCode, skillMd } from "@/lib/messages";
 import { genPal, normHex } from "@/lib/colors";
-import { famOf, ensureCustomFont } from "@/lib/fonts";
-import { Card, Chip, Chips, inputCls, Note, Out, PageHeader, Step, Swatches } from "@/components/studio/bits";
-import { DaPreview } from "@/components/studio/da-preview";
+import { famOf, ensureCustomFont, textFam } from "@/lib/fonts";
+import { Card, Chip, Chips, inputCls, Note, Out, PageHeader, Step } from "@/components/studio/bits";
+import { PhonePreview } from "@/components/studio/phone-preview";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 
@@ -103,35 +103,52 @@ export default function DA() {
         </div>
       </Card>
 
-      <div className="grid gap-6 xl:grid-cols-[1fr_280px]">
+      <div className="grid gap-6 xl:grid-cols-[1fr_300px]">
         <div className="space-y-6">
           <Card title="Ton type de vidéo" help="Ce que tu filmes le plus souvent.">
             <Chips options={TYPES} value={s.type} onChange={(i) => set({ type: i })} />
           </Card>
 
-          <Card title="Tes couleurs" help="Choisis une palette, ou mets tes propres couleurs.">
-            <div className="grid grid-cols-2 gap-3 md:grid-cols-3">
-              {PAL.map((p, i) => (
-                <button
-                  key={p.name}
-                  onClick={() => set({ pal: i })}
-                  className={cn("flex items-center gap-3 rounded-2xl p-3 text-left ring-1 transition", s.pal === i ? "bg-foreground text-white ring-foreground" : "bg-[#FAFAF9] ring-black/5 hover:ring-black/20")}
-                >
-                  <Swatches colors={p.colors} />
-                  <span className="text-[14px] font-medium">{p.name}</span>
-                </button>
-              ))}
+          <Card title="Tes couleurs" help="Choisis une palette, ou crée la tienne. Chaque palette donne 5 couleurs : signature, fond, texte et 2 couleurs d'appoint.">
+            <div className="grid gap-3 sm:grid-cols-2 2xl:grid-cols-3">
+              {PAL.map((p, i) => {
+                const on = s.pal === i;
+                const all = [p.colors[1], p.colors[0], p.colors[2], ...p.accents];
+                return (
+                  <button
+                    key={p.name}
+                    onClick={() => set({ pal: i })}
+                    className={cn("group overflow-hidden rounded-[22px] text-left ring-2 transition hover:-translate-y-0.5", on ? "ring-foreground shadow-[0_14px_30px_-14px_rgba(0,0,0,.35)]" : "ring-transparent hover:ring-black/10")}
+                  >
+                    <div className="relative flex h-28">
+                      {all.map((c, k) => (
+                        <span key={k} className="h-full transition-[flex] duration-300 group-hover:flex-[1.4_1_0%]" style={{ background: c, flex: k === 0 ? 2.2 : k === 1 ? 1.4 : 1 }} />
+                      ))}
+                      <span className="absolute top-3 left-3 text-[22px] leading-none font-semibold" style={{ color: p.colors[0], fontFamily: "'Instrument Serif', serif" }}>
+                        Aa
+                      </span>
+                      {on && <span className="absolute top-2.5 right-2.5 grid size-6 place-items-center rounded-full bg-foreground text-[12px] text-white">✓</span>}
+                    </div>
+                    <div className="flex items-center justify-between gap-2 bg-white px-4 py-3">
+                      <span className="text-[14px] font-semibold">{p.name}</span>
+                      <span className={cn("rounded-full px-2 py-0.5 text-[11px] font-medium", p.tag === "Tendance 2026" ? "bg-[#F2E4F7] text-[#6B3D84]" : "bg-[#F1F0EE] text-[#555]")}>{p.tag}</span>
+                    </div>
+                  </button>
+                );
+              })}
             </div>
-            <div className={cn("mt-5 rounded-2xl p-4 ring-1", s.pal === -1 ? "ring-foreground" : "ring-black/5")}>
-              <p className="text-[14px] font-medium">Mes couleurs perso</p>
+            <div className={cn("mt-5 rounded-[22px] p-5 ring-1", s.pal === -1 ? "ring-foreground" : "ring-black/5")}>
+              <p className="text-[14px] font-semibold">Mes couleurs perso</p>
               <div className="mt-3 grid gap-3 sm:grid-cols-3">
                 {COLOR_LABELS.map(([k, label], i) => (
-                  <label key={k} className="flex items-center gap-2">
-                    <input type="color" className="size-10 shrink-0 cursor-pointer rounded-xl border-0 bg-transparent" value={cur[i]} onChange={(e) => setColor(k, e.target.value.toUpperCase())} />
-                    <span className="flex-1">
-                      <span className="block text-[12px] text-muted-foreground">{label}</span>
+                  <label key={k} className="flex flex-col overflow-hidden rounded-2xl ring-1 ring-black/10">
+                    <span className="relative h-20" style={{ background: cur[i] }}>
+                      <input type="color" className="absolute inset-0 size-full cursor-pointer opacity-0" value={cur[i]} onChange={(e) => setColor(k, e.target.value.toUpperCase())} />
+                    </span>
+                    <span className="flex items-center gap-2 bg-white px-3 py-2">
+                      <span className="text-[12px] text-muted-foreground">{label}</span>
                       <input
-                        className="w-full rounded-lg border border-black/10 px-2 py-1 font-mono text-[13px] uppercase"
+                        className="w-full min-w-0 bg-transparent text-right font-mono text-[13px] uppercase outline-none"
                         maxLength={7}
                         value={hexDraft[k] ?? cur[i]}
                         onChange={(e) => {
@@ -156,10 +173,10 @@ export default function DA() {
                     return (
                       <div key={i} className="overflow-hidden rounded-2xl ring-1 ring-black/5">
                         <div className="p-4" style={{ background: p[1] }}>
-                          <p className="text-[17px] font-bold" style={{ color: p[0] }}>Ton titre</p>
+                          <p className="text-[20px] leading-tight" style={{ color: p[0], fontFamily: famOf(s.font, s), fontWeight: FW[s.font] }}>Ton titre</p>
                           <p className="text-[13px]" style={{ color: p[2] }}>ton texte ici</p>
-                          <div className="mt-2">
-                            <Swatches colors={p} size={16} />
+                          <div className="mt-3 flex h-3 overflow-hidden rounded-full">
+                            {p.map((c, k) => <span key={k} className="flex-1" style={{ background: c }} />)}
                           </div>
                         </div>
                         <button className={cn("w-full py-2 text-[13px] font-medium", chosen ? "bg-foreground text-white" : "bg-white hover:bg-[#F6F5F3]")} onClick={() => set({ c1: p[0], c2: p[1], c3: p[2], pal: -1 })}>
@@ -174,29 +191,52 @@ export default function DA() {
             </div>
           </Card>
 
-          <Card title="Tes polices" help="Le style de ton titre.">
-            <div className="grid grid-cols-2 gap-3 md:grid-cols-3">
-              {FONTS.map((f, i) =>
+          <Card title="Tes polices" help="8 polices tendance 2026 pour tes titres, une police de texte pour tes sous-titres. Ou prends un duo tout prêt.">
+            <p className="text-[13px] font-semibold text-muted-foreground">Duos prêts à l&apos;emploi</p>
+            <div className="mt-2 flex gap-3 overflow-x-auto pb-2">
+              {DUOS.map((d) => {
+                const on = s.font === d.t && (s.font2 ?? -1) === d.b;
+                return (
+                  <button key={d.name} onClick={() => set({ font: d.t, font2: d.b })} className={cn("min-w-[150px] shrink-0 rounded-2xl p-4 text-left ring-1 transition", on ? "bg-foreground text-white ring-foreground" : "bg-[#FAFAF9] ring-black/5 hover:ring-black/20")}>
+                    <span className="block text-[24px] leading-none" style={{ fontFamily: FONT_CHOICES[d.t].css, fontWeight: FONT_CHOICES[d.t].weight, ...FSTYLE[d.t] }}>{d.name}</span>
+                    <span className="mt-2 block text-[12px] opacity-75" style={{ fontFamily: textFam(d.b) }}>{d.vibe}</span>
+                  </button>
+                );
+              })}
+            </div>
+
+            <p className="mt-5 text-[13px] font-semibold text-muted-foreground">Police de titre</p>
+            <div className="mt-2 grid grid-cols-2 gap-3 lg:grid-cols-4">
+              {FONT_CHOICES.map((f, i) =>
                 i === 8 && !s.mfName ? null : (
                   <button
-                    key={f}
+                    key={f.family}
                     onClick={() => set({ font: i })}
-                    className={cn("rounded-2xl p-4 text-left ring-1 transition", s.font === i ? "bg-foreground text-white ring-foreground" : "bg-[#FAFAF9] ring-black/5 hover:ring-black/20")}
+                    className={cn("group relative flex min-h-[132px] flex-col justify-between overflow-hidden rounded-2xl p-4 text-left ring-1 transition", s.font === i ? "bg-foreground text-white ring-foreground" : "bg-[#FAFAF9] ring-black/5 hover:ring-black/20")}
                   >
-                    <span className="block truncate text-[22px] leading-tight" style={{ fontFamily: famOf(i, s), fontWeight: FW[i], ...FSTYLE[i] }}>
-                      {i === 0 ? (
-                        <>
-                          Ton <i style={{ fontFamily: "Georgia, serif", fontWeight: 400 }}>titre</i>
-                        </>
-                      ) : (
-                        "Ton titre"
-                      )}
+                    <span className="text-[44px] leading-none transition group-hover:scale-105" style={{ fontFamily: famOf(i, s), fontWeight: FW[i] }}>
+                      Aa
                     </span>
-                    <span className="mt-1 block text-[12px] opacity-70">{i === 8 ? `Ma police : ${s.mfName}` : f}</span>
+                    <span>
+                      <span className="block truncate text-[16px] leading-tight" style={{ fontFamily: famOf(i, s), fontWeight: FW[i], ...FSTYLE[i] }}>
+                        {i === 0 ? <>Ton <i>titre</i></> : "Ton titre"}
+                      </span>
+                      <span className="mt-1 block text-[11px] opacity-70">{i === 8 ? `Ma police : ${s.mfName}` : `${f.family} · ${f.vibe}`}</span>
+                    </span>
                   </button>
                 ),
               )}
             </div>
+
+            <p className="mt-5 text-[13px] font-semibold text-muted-foreground">Police de texte (sous-titres, légendes)</p>
+            <div className="mt-2 flex flex-wrap gap-2">
+              {TEXT_FONTS.map((i) => (
+                <Chip key={i} on={(s.font2 ?? -1) === i} onClick={() => set({ font2: i })}>
+                  <span style={{ fontFamily: textFam(i) }}>{i < 0 ? "Inter" : FONT_CHOICES[i].family}</span>
+                </Chip>
+              ))}
+            </div>
+
             <div className="mt-5 rounded-2xl bg-[#FAFAF9] p-4 ring-1 ring-black/5">
               <p className="text-[14px] font-medium">Ta propre police</p>
               <div className="mt-3 flex flex-col gap-3 md:flex-row md:items-center">
@@ -240,8 +280,11 @@ export default function DA() {
         </div>
 
         <div className="xl:sticky xl:top-6 xl:self-start">
-          <Card className="flex justify-center">
-            <DaPreview s={s} />
+          <Card className="flex flex-col items-center">
+            <PhonePreview s={s} />
+            <Button asChild variant="outline" className="mt-5 w-full">
+              <Link href="/charte">Voir ma charte graphique</Link>
+            </Button>
           </Card>
         </div>
       </div>
