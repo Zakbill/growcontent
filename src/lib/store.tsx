@@ -17,6 +17,7 @@ function load(): StudioState {
     }
     if (!Array.isArray(s.quiz) || s.quiz.length !== 5) s.quiz = structuredClone(DEFAULTS.quiz);
     if (!s.onboarding || typeof s.onboarding !== "object") s.onboarding = structuredClone(DEFAULTS.onboarding);
+    if (!Array.isArray(s.onboarding.platforms)) s.onboarding.platforms = [];
     if (!s.b || typeof s.b !== "object") s.b = {};
     if (!s.done || typeof s.done !== "object") s.done = {};
     if (!s.opt || typeof s.opt !== "object") s.opt = {};

@@ -26,7 +26,10 @@ export default function Bienvenue() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [ready]);
 
-  useEffect(() => endRef.current?.scrollIntoView({ behavior: "smooth", block: "end" }), [q, prep]);
+  useEffect(() => {
+    // Ne rien renvoyer : dans les Chrome récents, scrollIntoView renvoie une promesse, que React prendrait pour une fonction de nettoyage.
+    endRef.current?.scrollIntoView({ behavior: "smooth", block: "end" });
+  }, [q, prep]);
 
   useEffect(() => {
     if (prep < 0) return;

@@ -30,7 +30,9 @@ export default function Accueil() {
   const router = useRouter();
   const [today, setToday] = useState("");
   const [name, setName] = useState("");
-  useEffect(() => setToday(new Date().toLocaleDateString("fr-FR", { weekday: "long", day: "numeric", month: "long" })), []);
+  useEffect(() => {
+    setToday(new Date().toLocaleDateString("fr-FR", { weekday: "long", day: "numeric", month: "long" }));
+  }, []);
   const plan = buildPlan(s);
   const pct = progress * 25;
 
