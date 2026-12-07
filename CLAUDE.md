@@ -11,6 +11,7 @@ Studio web qui guide une créatrice de contenu non technique (branding, DA, effe
 - **Identifiant** : `growcontent`
 - **Entité** : GroWithCarlita
 - **Statut** : test
+- **Repo** : https://github.com/Zakbill/growcontent (public depuis le 7 déc. 2026, demande de Zak, pour qu’un autre Claude le clone ; ne jamais y mettre de clé)
 - **URL** : https://growcontent.zakbventures.com (public depuis le 7 déc. 2026, noindex)
 - **Messagerie** : aucune
 - **Base** : aucune pour l'instant (données fictives dans `src/mock/`, état dans le localStorage du navigateur, clé `gwc_studio2`)
