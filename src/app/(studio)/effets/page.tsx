@@ -24,7 +24,7 @@ export default function Effets() {
   const [vu, setVu] = useState("");
   const [vur, setVur] = useState("");
   const [vun, setVun] = useState("");
-  const [c1] = colorsOf(s);
+  const [c1, c2, c3] = colorsOf(s);
   const emoji = s.opt.emoji || "🍒";
 
   const list = allEffects(s.custom).filter((e) => filter === "Tous" || e.c === filter);
@@ -100,7 +100,7 @@ export default function Effets() {
             const on = s.fx.includes(e.id);
             return (
               <article key={e.id} className={cn("flex flex-col rounded-[24px] p-3 ring-1 transition", on ? "bg-white ring-foreground" : "bg-[#FAFAF9] ring-black/5")}>
-                <EffectDemo id={e.id} cat={e.c} color={c1} emoji={emoji} font={famOf(s.font, s)} />
+                <EffectDemo id={e.id} cat={e.c} color={c1} c2={c2} c3={c3} emoji={emoji} font={famOf(s.font, s)} />
                 <div className="flex flex-1 flex-col px-2 pt-3 pb-1">
                   <h3 className="font-semibold tracking-[-0.01em]">{e.n}</h3>
                   <div className="mt-2 flex flex-wrap gap-1.5 text-[11px] font-medium">

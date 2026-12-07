@@ -1,4 +1,5 @@
 "use client";
+import type { CSSProperties } from "react";
 // Aperçu réaliste : un téléphone 9:16 façon Reel, qui joue ta DA en direct
 // (palette, polices, sous-titres, effets). Trois vues : Reel, Couverture, Carrousel.
 import { useEffect, useState } from "react";
@@ -15,11 +16,11 @@ const LINES: [string, string][] = [
   ["et pourtant", "tout change"],
 ];
 
-function Scene({ type, c1, c2, ken }: { type: number; c1: string; c2: string; ken: boolean }) {
+function Scene({ type, c1, c2, c3, ken }: { type: number; c1: string; c2: string; c3: string; ken: boolean }) {
   // Fond « filmé » : dégradé chaud + formes floues qui bougent doucement, puis le sujet.
   return (
     <div className={cn("absolute inset-0", ken && "pp-ken")}>
-      <div className="absolute inset-0" style={{ background: `linear-gradient(170deg, ${c2}, #8c7466 45%, #2b211c)` }} />
+      <div className="mesh absolute inset-0" style={{ "--m1": c1, "--m2": c2, "--m3": c3 } as CSSProperties} />
       <div className="pp-blob absolute -top-10 -left-10 size-48 rounded-full opacity-60 blur-2xl" style={{ background: c1 }} />
       <div className="pp-blob2 absolute right-[-30px] bottom-24 size-40 rounded-full opacity-40 blur-2xl" style={{ background: c2 }} />
       {type === 0 && (
@@ -96,7 +97,8 @@ export function PhonePreview({ s, width = 260 }: { s: StudioState; width?: numbe
         <div className="relative overflow-hidden rounded-[38px]" style={{ aspectRatio: "9 / 19.5" }}>
           {view === "reel" && (
             <div className={cn("absolute inset-0", fx.has("bw") && "pp-bw")} style={{ filter }}>
-              <Scene type={s.type} c1={c1} c2={c2} ken={fx.has("ken")} />
+              <Scene type={s.type} c1={c1} c2={c2} c3={c3} ken={fx.has("ken")} />
+              <div className="grain-layer" />
               {fx.has("grain") && <div className="pp-grain pointer-events-none absolute inset-[-20px] opacity-30" />}
               {fx.has("flash") && <div className="pp-flash pointer-events-none absolute inset-0 bg-white" />}
               {fx.has("frame") && <div className="pointer-events-none absolute inset-0 rounded-[38px]" style={{ boxShadow: `inset 0 0 0 7px ${c1}` }} />}
@@ -190,7 +192,8 @@ export function PhonePreview({ s, width = 260 }: { s: StudioState; width?: numbe
           )}
 
           {view === "cover" && (
-            <div className="absolute inset-0 grid place-items-center p-6 text-center" style={{ background: s.cbg === 1 ? c1 : s.cbg === 2 ? c2 : `linear-gradient(170deg, ${c2}, #8c7466 45%, #2b211c)` }}>
+            <div className={cn("absolute inset-0 grid place-items-center overflow-hidden p-6 text-center", s.cbg === 2 ? "mesh-light" : "mesh")} style={{ "--m1": c1, "--m2": c2, "--m3": s.cbg === 1 ? c1 : c3 } as CSSProperties}>
+              <div className={cn("grain-layer", s.cbg === 2 && "grain-dark")} />
               <p className="pp-rise text-[30px] leading-[1.05]" style={{ ...tStyle, color: s.cbg === 2 ? c1 : c2 }}>
                 {(s.ctitre || s.titre || "Ton titre ici").trim()}
               </p>
@@ -198,7 +201,8 @@ export function PhonePreview({ s, width = 260 }: { s: StudioState; width?: numbe
           )}
 
           {view === "carousel" && (
-            <div className="absolute inset-0 flex flex-col p-5" style={{ background: c2 }}>
+            <div className="mesh-light absolute inset-0 flex flex-col overflow-hidden p-5" style={{ "--m1": c1, "--m2": c2, "--m3": c3 } as CSSProperties}>
+              <div className="grain-layer grain-dark" />
               <div className="flex gap-1">
                 {[0, 1, 2, 3, 4].map((i) => (
                   <span key={i} className="h-1 flex-1 rounded-full" style={{ background: i === 0 ? c1 : `${c3}33` }} />

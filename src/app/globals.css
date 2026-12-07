@@ -165,3 +165,24 @@
   .charte-page{break-inside:avoid;break-after:page;-webkit-print-color-adjust:exact;print-color-adjust:exact;border-radius:0!important;box-shadow:none!important}
   @page{margin:12mm}
 }
+
+/* Dégradé « mesh » premium + grain (vars --m1 signature, --m2 fond, --m3 texte) */
+.mesh{background:
+  radial-gradient(55% 50% at 18% 12%,color-mix(in srgb,var(--m1,#6B0B0C) 92%,transparent),transparent 70%),
+  radial-gradient(50% 60% at 88% 28%,color-mix(in srgb,var(--m2,#F4E6D8) 55%,transparent),transparent 72%),
+  radial-gradient(70% 55% at 40% 105%,color-mix(in srgb,var(--m1,#6B0B0C) 55%,var(--m3,#1d1412)),transparent 70%),
+  linear-gradient(165deg,color-mix(in srgb,var(--m1,#6B0B0C) 40%,#120c0a),color-mix(in srgb,var(--m3,#1d1412) 70%,#070505));
+  background-size:170% 170%,170% 170%,150% 150%,100% 100%;animation:mesh-move 14s ease-in-out infinite alternate}
+.mesh-light{background:
+  radial-gradient(60% 55% at 20% 15%,color-mix(in srgb,var(--m1,#6B0B0C) 28%,transparent),transparent 70%),
+  radial-gradient(55% 60% at 90% 85%,color-mix(in srgb,var(--m3,#1d1412) 14%,transparent),transparent 70%),
+  var(--m2,#F4E6D8);
+  background-size:170% 170%,170% 170%,100% 100%;animation:mesh-move 16s ease-in-out infinite alternate}
+@keyframes mesh-move{0%{background-position:0% 0%,100% 0%,50% 100%,0 0}50%{background-position:60% 40%,30% 60%,20% 60%,0 0}100%{background-position:100% 80%,0% 100%,80% 40%,0 0}}
+.grain-layer,.grain::after{content:"";position:absolute;inset:-50%;pointer-events:none;z-index:5;opacity:.16;mix-blend-mode:overlay;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 1.4 -.2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-size:180px 180px;animation:grain-shift .9s steps(4) infinite}
+.grain-dark{mix-blend-mode:soft-light;opacity:.35}
+@keyframes grain-shift{0%{transform:translate(0,0)}25%{transform:translate(-4%,3%)}50%{transform:translate(3%,-5%)}75%{transform:translate(-2%,-3%)}100%{transform:translate(0,0)}}
+.demo.mesh{height:140px}
+@media (prefers-reduced-motion:reduce){.mesh,.mesh-light,.grain-layer,.grain::after{animation:none!important}}

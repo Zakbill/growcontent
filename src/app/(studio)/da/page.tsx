@@ -82,29 +82,28 @@ export default function DA() {
         intro="Choisis le style de tes vidéos : couleurs, police, sous-titres, rythme. L'aperçu change en direct. À la fin, tu copies ta DA et tu la donnes une seule fois à Claude."
       />
 
-      <Card title="💾 Mes styles enregistrés" help="Enregistre plusieurs styles (ex. « Tuto » et « Lifestyle ») et passe de l'un à l'autre.">
-        {s.styles.length > 0 && (
-          <div className="mb-4 flex flex-wrap gap-2">
-            {s.styles.map((st) => (
-              <span key={st.name} className={cn("inline-flex items-center rounded-full", s.cur === st.name ? "bg-foreground text-white" : "bg-[#F1F0EE]")}>
-                <button className="py-2 pr-1 pl-4 text-[14px] font-medium" onClick={() => loadStyle(st.name)}>
-                  {st.name}
-                </button>
-                <button aria-label={`Supprimer ${st.name}`} className="rounded-full p-2 opacity-60 hover:opacity-100" onClick={() => delStyle(st.name)}>
-                  <X className="size-3.5" />
-                </button>
-              </span>
-            ))}
-          </div>
-        )}
-        <div className="flex gap-2">
-          <input className={inputCls} placeholder="Nom de ce style" value={styleName} onChange={(e) => setStyleName(e.target.value)} />
-          <Button onClick={saveStyle}>Enregistrer</Button>
-        </div>
-      </Card>
-
       <div className="grid gap-6 xl:grid-cols-[minmax(0,1fr)_340px]">
         <div className="space-y-6">
+        <Card title="💾 Mes styles enregistrés" help="Enregistre plusieurs styles (ex. « Tuto » et « Lifestyle ») et passe de l'un à l'autre.">
+          {s.styles.length > 0 && (
+            <div className="mb-4 flex flex-wrap gap-2">
+              {s.styles.map((st) => (
+                <span key={st.name} className={cn("inline-flex items-center rounded-full", s.cur === st.name ? "bg-foreground text-white" : "bg-[#F1F0EE]")}>
+                  <button className="py-2 pr-1 pl-4 text-[14px] font-medium" onClick={() => loadStyle(st.name)}>
+                    {st.name}
+                  </button>
+                  <button aria-label={`Supprimer ${st.name}`} className="rounded-full p-2 opacity-60 hover:opacity-100" onClick={() => delStyle(st.name)}>
+                    <X className="size-3.5" />
+                  </button>
+                </span>
+              ))}
+            </div>
+          )}
+          <div className="flex gap-2">
+            <input className={inputCls} placeholder="Nom de ce style" value={styleName} onChange={(e) => setStyleName(e.target.value)} />
+            <Button onClick={saveStyle}>Enregistrer</Button>
+          </div>
+        </Card>
           <Card title="Ton type de vidéo" help="Ce que tu filmes le plus souvent.">
             <Chips options={TYPES} value={s.type} onChange={(i) => set({ type: i })} />
           </Card>
@@ -279,7 +278,7 @@ export default function DA() {
           </Card>
         </div>
 
-        <div className="xl:sticky xl:top-6 xl:self-start">
+        <div className="min-w-0 xl:sticky xl:top-6 xl:self-start">
           <Card className="flex flex-col items-center !p-5">
             <PhonePreview s={s} />
             <Button asChild variant="outline" className="mt-5 w-full">

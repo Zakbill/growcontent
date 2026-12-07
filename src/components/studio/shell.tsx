@@ -24,9 +24,9 @@ export function DotNumber({ value, dot = 5 }: { value: number; dot?: number }) {
   return (
     <div className="flex items-end gap-2" aria-label={`${value} %`}>
       {String(value).split("").map((ch, i) => (
-        <div key={i} className="grid grid-cols-4" style={{ gap: 2 }}>
+        <div key={i} className="grid shrink-0" style={{ gap: 2, gridTemplateColumns: `repeat(4, ${dot}px)`, gridAutoRows: `${dot}px` }}>
           {(DIGITS[ch] ?? DIGITS["0"]).join("").split("").map((v, j) => (
-            <span key={j} className="rounded-full" style={{ width: dot, height: dot, background: v === "1" ? "#fff" : "rgba(255,255,255,.18)" }} />
+            <span key={j} className="block rounded-full" style={{ width: dot, height: dot, background: v === "1" ? "#fff" : "rgba(255,255,255,.18)" }} />
           ))}
         </div>
       ))}

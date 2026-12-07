@@ -6,14 +6,14 @@ const loop = (name: string, dur = 2.4, extra = ""): CSSProperties => ({ animatio
 
 function Shot({ children, style }: { children?: ReactNode; style?: CSSProperties }) {
   return (
-    <div className="absolute inset-0 grid place-items-center" style={{ background: "linear-gradient(135deg,#c9a98a,#7d6352)", ...style }}>
+    <div className="mesh absolute inset-0 grid place-items-center" style={{ backgroundPosition: "40% 30%", ...style }}>
       {children}
     </div>
   );
 }
 
-export function EffectDemo({ id, color = "#FF5DA2", emoji = "🍒", cat, font }: { id: string; color?: string; emoji?: string; cat: string; font?: string }) {
-  const c1 = { "--c1": color, fontFamily: font } as CSSProperties;
+export function EffectDemo({ id, color = "#FF5DA2", c2 = "#F4E6D8", c3 = "#1d1412", emoji = "🍒", cat, font }: { id: string; color?: string; c2?: string; c3?: string; emoji?: string; cat: string; font?: string }) {
+  const c1 = { "--c1": color, "--m1": color, "--m2": c2, "--m3": c3, fontFamily: font } as CSSProperties;
   let inner: ReactNode;
   switch (id) {
     case "zoom":
@@ -246,7 +246,7 @@ export function EffectDemo({ id, color = "#FF5DA2", emoji = "🍒", cat, font }:
     );
   }
   return (
-    <div className="demo" style={c1} aria-hidden>
+    <div className="demo mesh grain" style={c1} aria-hidden>
       {inner}
     </div>
   );
