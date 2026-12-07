@@ -11,7 +11,7 @@ Studio web qui guide une créatrice de contenu non technique (branding, DA, effe
 - **Identifiant** : `growcontent`
 - **Entité** : GroWithCarlita
 - **Statut** : test
-- **URL** : https://growcontent.zakbventures.com (derrière tinyauth)
+- **URL** : https://growcontent.zakbventures.com (public depuis le 7 déc. 2026, noindex)
 - **Messagerie** : aucune
 - **Base** : aucune pour l'instant (données fictives dans `src/mock/`, état dans le localStorage du navigateur, clé `gwc_studio2`)
 - **Critère d'abandon** : à définir
@@ -20,7 +20,7 @@ Studio web qui guide une créatrice de contenu non technique (branding, DA, effe
 
 - Next.js 15 (App Router, `output: standalone`), TypeScript, Tailwind 4, briques shadcn/ui (`src/components/ui`), icônes lucide, police Inter (`@fontsource-variable/inter`, aucune requête Google à l'exécution).
 - Tout est côté client : aucune API, aucune clé (`.env.example` vide).
-- Déploiement : image construite sur le VPS (`docker build -t growcontent:latest .`), service Coolify `18xlg04ry0oijluhclmmxooe` (projet Coolify `growcontent`, `4p2tw8ddeucp0q1mnzq8timn`), route Traefik `deploy/traefik-growcontent.yaml` copiée dans `coolify-proxy:/traefik/dynamic/` avec le middleware `tinyauth-labo`. Redéployer : `deploy/deploy.sh`.
+- Déploiement : image construite sur le VPS (`docker build -t growcontent:latest .`), service Coolify `18xlg04ry0oijluhclmmxooe` (projet Coolify `growcontent`, `4p2tw8ddeucp0q1mnzq8timn`), route Traefik `deploy/traefik-growcontent.yaml` copiée dans `coolify-proxy:/traefik/dynamic/` (route publique, sans tinyauth). Redéployer : `deploy/deploy.sh`.
 - Pas de Node sur l'hôte : tout passe par Docker, ex. `docker run --rm -u $(id -u):$(id -g) -e HOME=/tmp -v $PWD:/app -w /app node:22-slim npx next build`.
 
 ## Organisation du code
